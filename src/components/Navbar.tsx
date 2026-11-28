@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Github, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { SOCIAL_LINKS } from '../data/portfolioData'
 import type { Language, PortfolioCopy } from '../types/portfolio'
+import { GitHubIcon } from './BrandIcons'
 
 interface NavbarProps {
   copy: PortfolioCopy['nav']
   language: Language
   onToggleLanguage: (lang: Language) => void
 }
+
+const SECTION_IDS = ['home', 'services', 'projects', 'mentoring', 'about'] as const
 
 export function Navbar({ copy, language, onToggleLanguage }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
@@ -26,10 +29,10 @@ export function Navbar({ copy, language, onToggleLanguage }: NavbarProps) {
     const onScroll = () => {
       setScrolled(window.scrollY > 24)
 
-      const offsets = navLinks.map((link) => {
-        const el = document.getElementById(link.id)
-        if (!el) return { id: link.id, top: Number.POSITIVE_INFINITY }
-        return { id: link.id, top: Math.abs(el.getBoundingClientRect().top - 140) }
+      const offsets = SECTION_IDS.map((id) => {
+        const el = document.getElementById(id)
+        if (!el) return { id, top: Number.POSITIVE_INFINITY }
+        return { id, top: Math.abs(el.getBoundingClientRect().top - 140) }
       })
       offsets.sort((a, b) => a.top - b.top)
       if (offsets[0]) {
@@ -39,7 +42,7 @@ export function Navbar({ copy, language, onToggleLanguage }: NavbarProps) {
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [language])
+  }, [])
 
   const handleNavClick = () => {
     setMobileOpen(false)
@@ -115,7 +118,7 @@ export function Navbar({ copy, language, onToggleLanguage }: NavbarProps) {
             aria-label="GitHub profile"
             className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-[#1B1B1B] text-neutral-300 transition-colors hover:border-[#F25C19]/60 hover:text-white"
           >
-            <Github className="h-4 w-4" />
+            <GitHubIcon className="h-4 w-4" />
           </a>
 
           <a

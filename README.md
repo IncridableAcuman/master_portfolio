@@ -1,75 +1,98 @@
-# React + TypeScript + Vite
+# Izzatbek Abdusharipov — Developer & IT Mentor Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **“Write clean code. Build real things. Ship fast.”**
 
-Currently, two official plugins are available:
+Personal dark-editorial portfolio website built for **Izzatbek Abdusharipov** (`IncridableAcuman`) — Full-Stack Software Engineer & IT Mentor — featuring bilingual (**UZ / EN**) support, interactive project case studies, and structured IT mentorship tracks.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **GitHub:** [github.com/IncridableAcuman](https://github.com/IncridableAcuman)
+- **LinkedIn:** [linkedin.com/in/izzatbek-abdusharipov](https://www.linkedin.com/in/izzatbek-abdusharipov/)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Icons:** Lucide React + custom SVG brand icons
+- **Fonts:** Plus Jakarta Sans & JetBrains Mono
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Key Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Dark Editorial Design:** `#141414` obsidian base paired with `#F25C19` burnt-orange accents, numbered sections (`01.`–`05.`), and subtle watermark typography.
+- **Bilingual Switcher (`UZ` / `EN`):** Instant language switching across all sections, navigation items, mentorship curricula, and inquiry topics.
+- **Services & Key Metrics:** Interactive 3-card services highlight (*Backend & API Architecture*, *Full-Stack Web Apps*, *IT Mentoring & Code Review*) and an overview metrics bar.
+- **Filterable Projects & Case Study Modal:** Filter repositories across `All`, `Backend`, `Full-Stack`, and `Frontend`, with a modal detailing architecture highlights, stack badges, and direct GitHub links.
+- **IT Mentoring Tracks:** Interactive selector covering *Java & Spring Boot Backend Mastery*, *React, TypeScript & Full-Stack Integration*, and *Code Review & Tech Interview Prep* with direct handoff to the contact form.
+- **Experience & Technical Arsenal:** Career timeline, education background, and categorized backend, frontend, and DevOps technologies.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## Project Structure
+
+```text
+masterportfolio/
+├── public/
+│   └── images/
+│       ├── me.png
+│       ├── project-commerce.jpg
+│       ├── project-mentoring.jpg
+│       └── project-security.jpg
+├── src/
+│   ├── components/
+│   │   ├── AboutAndStackSection.tsx
+│   │   ├── BrandIcons.tsx
+│   │   ├── ContactAndFooter.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── MentoringSection.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── SectionHeader.tsx
+│   │   └── ServicesAndStats.tsx
+│   ├── data/
+│   │   └── portfolioData.ts
+│   ├── types/
+│   │   └── portfolio.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
 
+- **Node.js** (v20+ recommended)
+- **npm**
+
+### Installation & Local Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
 ```
+
+### Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Vite local development server with HMR |
+| `npm run build` | Type-check (`tsc -b`) and build production bundle into `dist/` |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm run preview` | Preview the production build locally |
+
+---
+
+## Customization
+
+All portfolio copy (Uzbek & English), projects, mentoring tracks, timeline entries, and tech stack items are centralized in [`src/data/portfolioData.ts`](./src/data/portfolioData.ts), making updates straightforward without touching UI components.

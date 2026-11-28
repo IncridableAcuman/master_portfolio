@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowUpRight, Code2, Github, Linkedin, Mail } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Code2, Mail } from 'lucide-react'
 import { SOCIAL_LINKS } from '../data/portfolioData'
 import type { PortfolioCopy } from '../types/portfolio'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 
 interface HeroSectionProps {
   copy: PortfolioCopy['hero']
@@ -11,13 +12,13 @@ export function HeroSection({ copy }: HeroSectionProps) {
     {
       label: 'GitHub',
       href: SOCIAL_LINKS.github,
-      icon: Github,
+      icon: GitHubIcon,
       external: true,
     },
     {
       label: 'LinkedIn',
       href: SOCIAL_LINKS.linkedin,
-      icon: Linkedin,
+      icon: LinkedInIcon,
       external: true,
     },
     {
@@ -39,15 +40,19 @@ export function HeroSection({ copy }: HeroSectionProps) {
       id="home"
       className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#141414] pt-28 pb-20 sm:min-h-[92vh] sm:pt-32"
     >
-      {/* Background portrait image blended seamlessly into #141414 */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <img
-          src="/images/hero-portrait.jpg"
-          alt="Izzatbek Abdusharipov — Full-Stack Developer & IT Mentor"
-          className="h-full w-full object-cover object-[76%_18%] opacity-70 sm:opacity-90 lg:object-right"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/88 to-[#141414]/25 lg:via-[#141414]/75 lg:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-[#141414]/70" />
+      {/* Background portrait image (me.png) positioned on the right and blended into #141414 */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#141414]">
+        <div className="absolute inset-y-0 right-0 w-full sm:w-[75%] lg:w-[58%] xl:w-[52%]">
+          <img
+            src="/images/me.png"
+            alt="Izzatbek Abdusharipov — Full-Stack Developer & IT Mentor"
+            className="h-full w-full object-cover object-top opacity-45 sm:opacity-75 lg:opacity-95"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-l from-[#141414]/80 via-transparent to-transparent" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/80 to-transparent lg:via-[#141414]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-[#141414]/65" />
         <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#F25C19]/10 blur-[120px]" />
       </div>
 
